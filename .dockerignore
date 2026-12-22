@@ -8,11 +8,10 @@
 /.bundle
 
 # Ignore all environment files.
-/.env*
+**/.env*
 
 # Ignore all default key files.
-/config/master.key
-/config/credentials/*.key
+**/*.key
 
 # Ignore all logfiles and tempfiles.
 /log/*
@@ -41,7 +40,7 @@
 
 # Ignore Kamal files.
 /config/deploy*.yml
-/.kamal
+**/.kamal
 
 # Ignore development files
 /.devcontainer
