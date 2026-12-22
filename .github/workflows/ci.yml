@@ -126,3 +126,21 @@ jobs:
 
       - name: Run SaaS RSpec tests
         run: bundle exec rspec saas/spec
+
+  # Build the images without publishing them, so that a missing system package
+  # shows up here rather than at deploy time. arm64 matches production.
+  build_images:
+    name: build_image (${{ matrix.dockerfile }})
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        dockerfile: [ Dockerfile, saas/Dockerfile ]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -f ${{ matrix.dockerfile }} .
