@@ -4,6 +4,7 @@ class WorkspacesController < ApplicationController
     workspace = default_workspace_for_user
 
     if workspace
+      flash.keep
       redirect_to workspace_projects_path(workspace)
     else
       # No workspaces available - show empty state with options
