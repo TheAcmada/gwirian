@@ -218,7 +218,7 @@ class WorkspaceMembersController < ApplicationController
   def find_workspace_member_for_current_user
     if Current.workspace
       # Called from workspace-scoped context
-      Current.workspace.workspace_members.find_by(user: Current.user)
+      Current.workspace.workspace_members.current_member.find_by(user: Current.user)
     elsif params[:id]
       # Called from account page with workspace_member ID
       workspace_member = WorkspaceMember.find_by(id: params[:id], user: Current.user)

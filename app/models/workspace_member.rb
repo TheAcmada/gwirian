@@ -45,7 +45,7 @@ class WorkspaceMember < ApplicationRecord
 
   def leave!
     return false unless current_member?
-    update!(status: "left_workspace")
+    update!(status: "left_workspace", api_token: nil, api_token_expires_at: nil)
     true
   end
 
@@ -59,7 +59,7 @@ class WorkspaceMember < ApplicationRecord
   end
 
   def api_token_valid?
-    api_token.present? && api_token_expires_at.present? && api_token_expires_at > Time.current
+    current_member? && api_token.present? && api_token_expires_at.present? && api_token_expires_at > Time.current
   end
 
   def revoke_api_token
