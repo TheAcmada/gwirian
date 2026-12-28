@@ -13,6 +13,29 @@ module Mcp
         ability.can?(action, subject)
       end
 
+      # Records the token can reach: the user's projects within the token's workspace.
+      # Tools must look records up through these scopes, because Ability only checks
+      # project membership and a user can belong to projects in several workspaces.
+      def self.accessible_projects(server_context)
+        user = server_context[:current_user]
+        workspace = server_context[:current_workspace]
+        return Project.none unless user && workspace
+
+        user.projects.where(workspace: workspace)
+      end
+
+      def self.accessible_features(server_context)
+        Feature.where(project_id: accessible_projects(server_context).reorder(nil).select(:id))
+      end
+
+      def self.accessible_scenarios(server_context)
+        Scenario.where(feature_id: accessible_features(server_context).select(:id))
+      end
+
+      def self.accessible_executions(server_context)
+        ScenarioExecution.where(scenario_id: accessible_scenarios(server_context).select(:id))
+      end
+
       def self.success_result(content)
         text = if content.is_a?(String)
           content

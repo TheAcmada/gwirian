@@ -46,7 +46,7 @@ module Mcp
       def self.call(scenario_id:, status:, executed_at:, notes: nil, tag_list: nil, server_context:)
         handle_errors do
           current_user = server_context[:current_user]
-          scenario = Scenario.find_by(id: scenario_id)
+          scenario = accessible_scenarios(server_context).find_by(id: scenario_id)
           authorize!(current_user, :read, scenario)
 
           # Validate and parse executed_at

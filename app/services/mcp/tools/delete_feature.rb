@@ -28,7 +28,7 @@ module Mcp
       def self.call(feature_id:, server_context:)
         handle_errors do
           current_user = server_context[:current_user]
-          feature = Feature.find_by(id: feature_id)
+          feature = accessible_features(server_context).find_by(id: feature_id)
           authorize!(current_user, :destroy, feature)
 
           if feature.destroy

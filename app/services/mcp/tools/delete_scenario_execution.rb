@@ -28,7 +28,7 @@ module Mcp
       def self.call(execution_id:, server_context:)
         handle_errors do
           current_user = server_context[:current_user]
-          execution = ScenarioExecution.find_by(id: execution_id)
+          execution = accessible_executions(server_context).find_by(id: execution_id)
           authorize!(current_user, :destroy, execution)
 
           if execution.destroy

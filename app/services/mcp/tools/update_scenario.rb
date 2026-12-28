@@ -48,7 +48,7 @@ module Mcp
       def self.call(scenario_id:, title: nil, position: nil, given: nil, server_context:, **kwargs)
         handle_errors do
           current_user = server_context[:current_user]
-          scenario = Scenario.find_by(id: scenario_id)
+          scenario = accessible_scenarios(server_context).find_by(id: scenario_id)
           authorize!(current_user, :update, scenario)
 
           when_value = kwargs[:when] || kwargs["when"]

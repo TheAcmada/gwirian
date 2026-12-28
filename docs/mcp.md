@@ -72,7 +72,9 @@ Alternatively, you can pass it as a query parameter (though header is preferred)
 ?api_token=YOUR_API_TOKEN_HERE
 ```
 
-**Workspace Context**: When you authenticate with an API token, the MCP server automatically sets the workspace context based on the workspace associated with that token. All project operations will be scoped to that workspace. If you need to access multiple workspaces, you'll need to use different API tokens for each workspace.
+**Workspace Context**: When you authenticate with an API token, the MCP server automatically sets the workspace context based on the workspace associated with that token. All project operations will be scoped to that workspace. If you need to access multiple workspaces, you'll need to use different API tokens for each workspace. Projects you belong to in other workspaces are not reachable with this token.
+
+**Membership**: A token only works while its owner is a current member of the workspace. Leaving a workspace revokes the token, and rejoining requires generating a new one.
 
 ## Available Tools
 

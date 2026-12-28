@@ -28,7 +28,7 @@ module Mcp
       def self.call(project_id:, server_context:)
         handle_errors do
           current_user = server_context[:current_user]
-          project = current_user.projects.find_by(id: project_id)
+          project = accessible_projects(server_context).find_by(id: project_id)
           authorize!(current_user, :read, project)
 
           # Get executions for the project

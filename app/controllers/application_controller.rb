@@ -46,8 +46,10 @@ class ApplicationController < ActionController::Base
   end
 
   def require_workspace
-    unless Current.workspace
+    if Current.workspace.nil?
       redirect_to root_path, alert: "Please select a workspace"
+    elsif !Current.workspace.viewer?(Current.user)
+      redirect_to root_path, alert: "You are not a current member of this workspace"
     end
   end
 

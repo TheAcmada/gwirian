@@ -50,6 +50,15 @@ RSpec.describe "Api::V1::Projects", type: :request do
         expect(project_ids).to contain_exactly(project1.id, project2.id)
       end
 
+      it "leaves out the user's projects in other workspaces" do
+        foreign_project = create(:project, name: "Foreign Project")
+        create(:project_member, project: foreign_project, email: user.email_address)
+
+        get "/api/v1/projects", headers: api_headers(workspace_member.api_token)
+
+        expect(json_response.map { |p| p["id"] }).to contain_exactly(project1.id, project2.id)
+      end
+
       it "returns correct JSON structure" do
         get "/api/v1/projects", headers: api_headers(workspace_member.api_token)
         expect(response).to have_http_status(:ok)
